@@ -1,0 +1,155 @@
+:root {
+  --primary-font: "prime";
+}
+@font-face {
+  font-family: "prime";
+  src: url("../fonts/Montserrat/Montserrat-VariableFont_wght.ttf");
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding: 82px;
+}
+body:not(:has(a[href="#home"].active)) .navbar {
+  position: fixed !important;
+  background-color: white;
+  animation: nav 1s forwards;
+}
+body:not(:has(a[href="#home"].active)) .nav-link,
+.nav-link.active{
+  color: #1c1c1c;
+  font-weight: 600;
+}
+body:not(:has(a[href="#home"].active)) .navbar .navbar-brand {
+  color: #1c1c1c;
+  font-weight: 400;
+}
+body {
+  font-family: var(--primary-font);
+}
+/* navbar */
+.nav-link,
+.navbar-brand {
+  color: inherit;
+}
+.navbar-nav .nav-link.active {
+  color: inherit;
+}
+.navbar-nav .nav-link:hover {
+  color: white;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background-color:white;
+  left: 0;
+  bottom: -3px;
+}
+.nav-link.active::after {
+  content: "";
+  width: 100%;
+  background-color:black;
+  transition: all 0.5s;
+}
+@keyframes nav {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+/* home content */
+.home {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.63), rgba(0, 0, 0, 0.621)),
+    url("../imgs/bg.jpg");
+  background-position: center;
+  background-size: cover;
+  min-height: 100vh;
+}
+.title::after {
+  content: "";
+  background-image: url("../imgs/dots.png");
+  background-repeat: repeat;
+  height: 15px;
+  width: 200px;
+  position: absolute;
+  transform: translate(-50%);
+  left: 50%;
+}
+/* about section */
+.left-inner {
+  background-image: url("../imgs/dots.png");
+  background-repeat: repeat;
+  min-height: 60vh;
+}
+.progress {
+  box-shadow: 1px 1px 1px gray inset;
+}
+.btn-outline-light {
+  background-color: #1c1c1c;
+}
+/* servcies section */
+.icon-edges {
+  width: 80px;
+  height: 80px;
+  transition: all 1s;
+}
+.card:hover .icon-edges {
+  background-color: #1c1c1c !important;
+  color: white;
+}
+/* portfolio section */
+.portfolio .inner .layer {
+  opacity: 0;
+  transition: all 1s;
+}
+.portfolio .inner:hover .layer {
+  opacity: 0.8;
+}
+.portfolio .inner:hover .layer h5 {
+  animation: move 1s forwards;
+}
+@keyframes move {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+/* testimonials section */
+.carousel-indicators [data-bs-target] {
+  height: 10px;
+  width: 10px;
+  background-color: gray;
+  border-radius: 50%;
+}
+/*  our team section  */
+.team .card .card-body {
+  background-color: #5b5b5b;
+}
+.team .card .layer {
+  opacity: 0;
+  transition: all 1s;
+}
+.team .card:hover .layer {
+  opacity: 0.9;
+  transform: rotateY(360deg);
+}
+.team .card:hover .card-img-top {
+  transform: scale(1.1);
+  transition: all 1s 1s;
+}
+/* contact section */
+.contact .form-control:focus {
+  box-shadow: unset;
+}
+footer {
+  background-color: #1c1c1c;
+}
